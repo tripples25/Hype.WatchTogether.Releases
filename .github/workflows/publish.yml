@@ -1,0 +1,18 @@
+name: Publish signed Android release
+on:
+  push:
+    branches: [publish-v1.7]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - run: |
+          sha256sum -c SHA256SUMS
+          gh release create v1.7 WatchTogether-1.7.apk --target "$GITHUB_SHA" --latest --title "WatchTogether 1.7" --notes-file notes.md
+        env:
+          GH_TOKEN: ${{ github.token }}
