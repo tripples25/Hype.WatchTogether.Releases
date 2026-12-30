@@ -13,6 +13,6 @@ jobs:
           persist-credentials: false
       - run: |
           sha256sum -c SHA256SUMS
-          gh release create pc-v0.3.0 WatchTogether-PC-0.3.0-win64.zip SHA256SUMS --target "$GITHUB_SHA" --latest=false --title "WatchTogether для Windows 0.3.0" --notes-file notes.md
+          gh release upload pc-v0.3.0 WatchTogether-PC-0.3.0-win64.zip SHA256SUMS
         env:
           GH_TOKEN: ${{ github.token }}
