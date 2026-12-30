@@ -1,0 +1,18 @@
+name: Publish WatchTogether for Windows
+on:
+  push:
+    branches: [publish-pc-v0.3.0]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - run: |
+          sha256sum -c SHA256SUMS
+          gh release create pc-v0.3.0 WatchTogether-PC-0.3.0-win64.zip SHA256SUMS --target "$GITHUB_SHA" --latest=false --title "WatchTogether для Windows 0.3.0" --notes-file notes.md
+        env:
+          GH_TOKEN: ${{ github.token }}
