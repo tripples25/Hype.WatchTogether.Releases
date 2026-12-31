@@ -1,0 +1,2 @@
+7aa9b7b419bc40e8830eaa3c45e97f41f6b8feea2b618282767d225d1cf28d28  WatchTogether-PC-0.8.0-win64.zip
+bd4b9d0c282b6056c54fe2fc8655365d550095b03875c45b532388355cbabbdc  WatchTogether-PC-0.8.0-Setup-x64.exe
