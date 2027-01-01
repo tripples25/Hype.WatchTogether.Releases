@@ -1,0 +1,19 @@
+name: Attach verified v2.1.0 packages
+on:
+  push:
+    branches: [publish-v2.1.0]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - run: |
+          sha256sum -c SHA256SUMS
+          test "$(gh api repos/$GITHUB_REPOSITORY/releases/506741414 --jq .draft)" = true
+          gh release upload v2.1.0 WatchTogether-2.1.0.apk
+        env:
+          GH_TOKEN: ${{ github.token }}
