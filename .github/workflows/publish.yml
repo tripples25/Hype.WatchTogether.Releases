@@ -1,0 +1,19 @@
+name: Attach verified pc-v0.9.0 packages
+on:
+  push:
+    branches: [publish-pc-v0.9.0]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - run: |
+          sha256sum -c WatchTogether-PC-0.9.0-SHA256SUMS.txt
+          test "$(gh api repos/$GITHUB_REPOSITORY/releases/506738223 --jq .draft)" = true
+          gh release upload pc-v0.9.0 WatchTogether-PC-0.9.0-Setup-x64.exe WatchTogether-PC-0.9.0-win64.zip WatchTogether-PC-0.9.0-SHA256SUMS.txt
+        env:
+          GH_TOKEN: ${{ github.token }}
